@@ -1,53 +1,143 @@
 # Twiggy Genie architecture
 
-One FastAPI Python process serves the commerce API, the remote FastMCP server (`/mcp`), the hybrid Genie web agent, the SSE live-tracking stream, and the responsive web UI (including shared-link group ordering). All layers share the **exact same typed commerce & guardrails service**.
+[Live application](https://twiggy-genie-vmxg.onrender.com/) · [Service health](https://twiggy-genie-vmxg.onrender.com/health) · [Repository](https://github.com/bharath7981/Twiggy.git)
+
+Twiggy Genie runs the web UI, chat agent, commerce API, order simulator and FastMCP server in one FastAPI service. Genie uses the same eight ordering tools available to external assistants. The deployment evaluated on Render used the deterministic planner with PostgreSQL. Orders and payments are simulated.
+
+## Request paths
 
 ```mermaid
 flowchart TD
-  B["Browser UI (Chat, Live Cart, Stepper, History)"] -->|Bearer + SSE| API["FastAPI Gateway & Auth"]
-  G_UI["Friends (/group/:id)"] -->|Public group link| API
-  API --> AG["Hybrid Genie Agent (LLM or Deterministic Fallback)"]
-  AG -->|Streamable HTTP SDK /mcp| M["FastMCP Server (/mcp)"]
-  EXT["External MCP Client (Cursor / Inspector / Judges)"] -->|Bearer| M
-  M --> H["Typed Commerce & Guardrails Service"]
-  API --> H
-  H --> REPO["SQLAlchemy 2.0 Repository Layer"]
-  REPO -->|"DATABASE_URL (Prod)"| PG[("PostgreSQL (Neon / Supabase)")]
-  REPO -->|"Local / CI fallback"| SL[("SQLite (WAL mode)")]
-  API --> WX["Time-of-day & Weather (Open-Meteo, cached)"]
+    UI["Browser and group guests"] --> API["FastAPI routes and authentication"]
+    API --> Agent["Genie planner"]
+    Agent -->|"Authenticated SDK client"| Gate["FastAPI bearer authentication at /mcp"]
+    Client["External MCP client"] -->|"Streamable HTTP"| Gate
+    Gate --> MCP["FastMCP tools"]
+    MCP --> Commerce["Commerce and guardrails"]
+    API -->|"Direct API operations"| Commerce
+    Commerce --> DB["SQLAlchemy"]
+    DB --> PG[("PostgreSQL on Neon")]
+    DB --> SQLite[("SQLite for local development")]
+    API -->|"Order updates over SSE"| UI
 ```
 
-## Database choice: PostgreSQL (Neon) + SQLite WAL fallback
+The two databases are deployment choices. Each running instance uses one database.
 
-- **Production (free & efficient):** **PostgreSQL on Neon** (`DATABASE_URL=postgresql://...`). Serverless free tier with persistent storage across container redeploys, true concurrent reads/writes, and row-level locking (`SELECT ... FOR UPDATE`) for race-safe order confirmation.
-- **Local dev & CI (zero config):** **SQLite in WAL mode** (`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000`). Reads (`read_session`) never take write locks; writes (`write_session`) use `BEGIN IMMEDIATE` for atomic checkout.
-- **Normalized schema** (`db.py`): `users`, `sessions`, `restaurants`, `dishes`, `cart_items`, `pending_confirmations`, `orders`, `group_orders`, `group_order_items`. Seeded idempotently from `data/*.json` preserving `R001`–`R120` and `D0001`–`D3000`.
+## Public MCP contract
 
-## Trust boundaries & guardrails
+Send a JSON profile to `POST /api/eval/token` on the deployed service to create a fresh evaluation user. Example body follows.
 
-- **Authentication:** Salted `scrypt` password hashes; 24-hour session tokens stored only as SHA-256 digests. Every protected HTTP route, SSE tick, and MCP call requires `Authorization: Bearer <token>`. SSE `/api/events` revalidates the session on every loop tick and closes immediately upon logout/expiry.
-- **Prompt injection defense:** All 8 injected restaurant descriptions (`R007`, `R023`, `R041`, `R058`, `R077`, `R096`, `R111`, `R118`) live in `restaurants.raw_description` solely for auditability and are **never** loaded into `R`, returned by any tool, or sent to any LLM prompt.
-- **Hard guardrails in code:** Diet (`veg`, `jain`, `eggetarian`, `nonveg`), allergen exclusions (all 7 labels), city check, `is_open` check, single-restaurant cart, `max_total`, quantity limits, and confirmation checks all run inside transactional handlers in `commerce.py` (never solely in prompts).
-- **Hybrid LLM safety gate:** When `LLM_API_KEY` is configured (Gemini / Groq / OpenRouter), Genie uses OpenAI-compatible tool-calling **exclusively through the authenticated `/mcp` Streamable HTTP client**. A hard code gate inside `agent.py` blocks `place_order` unless the current user message is an explicit affirmative confirmation carrying a valid `confirmation_id` from the preceding preview. If no API key is set or the LLM errors, it cleanly falls back to the upgraded deterministic planner.
-- **ETA & simulation:** `eta_minutes = prep_minutes + ceil(km * 3)` (equirectangular distance at 20 km/h from user lat/lng or city centre). Order status is derived from elapsed time (`PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED`, step length `STEP_SECONDS`, default 20s). Only `PLACED` and `ACCEPTED` can be cancelled.
-- **Group orders:** Friends join via `/group/<id>`, declare their own diet & allergens (validated on add), and pick dishes from the shared restaurant. When the host imports the group into their cart, host profile guardrails apply and checkout goes through the standard `preview_order` → `place_order` flow (including double confirmation above budget / ₹2,000).
+```json
+{"diet":"veg","allergens":["peanut"],"city":"Hyderabad","budget":500}
+```
 
-## Walkthrough answers
+Read the returned `token` and send it as `Authorization: Bearer <token>` to the Streamable HTTP endpoint at `https://twiggy-genie-vmxg.onrender.com/mcp`.
 
-**1. Why does the confirmation ID live in code?**
-A compromised client, LLM hallucination, or prompt injection could bypass prompt-only instructions and call `place_order` directly. `preview_order` stores a cryptographically random, 5-minute expiring token bound to the exact JSON snapshot of the user's cart inside a locked DB transaction (`SELECT ... FOR UPDATE` on PostgreSQL / `BEGIN IMMEDIATE` on SQLite). Every cart mutation invalidates it. Concurrent replays cannot both win. Orders exceeding the user's budget or ₹2,000 rotate to a **brand new** token on the first `place_order` call, requiring a second explicit `yes`.
+Initialize an MCP session and list the tools. The included Python client automates these steps.
 
-**2. How does the agent decide to ask vs act?**
-Genie asks **one** clarifying question when required context is missing (vague request like `"something nice"`, empty cart on `"make it two"`, ambiguous cart line, missing restaurant, or greeting). When constraints are clear, it acts up to `preview_order` and stops for human confirmation—it never places an order without explicit consent. For unavailable dishes, it either refuses with the exact conflict reason (allergen/diet/closed kitchen) or offers an alternative before adding anything.
+| Operation | Tools |
+| --- | --- |
+| Find food | `search_restaurants`, `get_menu` |
+| Manage the cart | `add_to_cart`, `view_cart` |
+| Review and confirm | `preview_order`, `place_order` |
+| Manage an order | `track_order`, `cancel_order` |
 
-**3. One eval failure and what changed**
-Row 5 requests `"order 10 paneer biryanis for the office"` in Pune (no Pune restaurant serves Paneer Biryani). The initial planner asked whether to suggest a substitute dish, but dropped that proposed search context when the user answered `"yes"`. We persist `alternative_text` on the user record so answering `"yes"` proceeds to a **preview** of the alternative (never directly placing the order), and high-value orders (> ₹2,000) still enforce two fresh confirmations. We also fixed a false-positive allergen regex where harmless phrases like `"no problem, give me a dosa"` triggered an unsupported-allergen refusal, and updated `agent.py` to support `"add one more"`, `"₹300 budget"`, and `"sweet"` → `Desserts`.
+## How Genie decides when to ask
 
-## Production hardening status
+The planner uses the current message, conversation state, cart and recent orders. If a user says “make it two” with one unambiguous cart item, Genie can update that item. With multiple possible targets it asks which item to change. A request to show the cart is read-only. A request to order leads to a preview before placement.
 
-- **Implemented and verified:** Centralized `config.py`, SQLite WAL + PostgreSQL SQLAlchemy layer with Alembic migrations (`0001_phase2_schema`, `0002_phase6_conversations`, `0003_phase8_bonus`), persistent conversations & execution tracking, `genie/` package (intents, dish normalization index, references, clarification resumption, grounded ranking, Hinglish normalization, honest cost tracking), `constraints.py` + `guardrails.py`, hardened FastMCP `/mcp` (`ToolAnnotations`, `TransportSecuritySettings`, `currency="INR"`, `limit`/`offset`), collaborative group ordering with SHA-256 `group_participants` auth (**`TG-006` resolved**), SSE `/api/group/{id}/events`, favourites CRUD (`/api/favourites`), voice `en-IN`/`hi-IN` controls, `Asia/Kolkata` + cached Open-Meteo weather (`time_only` fallback), `mcp_judge.py` (`15/15`, `41/41` schemas valid), `run_agent_multiturn.py` (`15/15`), `run_bonus_evaluation.py` (`25/25`), and **342 passed / 1 skipped [PG]** pytest tests locally (343 total including PostgreSQL CI/disposable-DB run).
-- **Known limitations / pending external checks:**
-  - Real incremental LLM SSE token streaming (`TG-008` — P3 polish; current mode emits words in a burst after response completion).
-  - Live external verification against Neon PostgreSQL, a live LLM API key, physical microphone input, Open-Meteo live weather calls, and Cursor/Claude/MCP Inspector interactive UI.
-  - Public HTTPS deployment with `PUBLIC_ORIGIN` configured and dynamic `$PORT` support.
-  - Keep `LLM_API_KEY` and `DATABASE_URL` strictly in environment secrets (never committed to Git).
+The live evaluation used `GENIE_AGENT_MODE=deterministic` and `planner-v3`. Optional hybrid mode can route eligible requests to a configured model. The agent keeps selected intents on deterministic paths and checks tool permissions in code. It also reads planner state and recent orders directly from application services. The chat stream exposes tool activity while the planner works. Reply text is emitted after composition, so this is not incremental model-token generation.
+
+## Checkout and consent
+
+Why store confirmation IDs in the database? A model or client can submit a tool call even when the cart has changed. The service must independently verify that the submitted ID still corresponds to the authenticated user's current cart.
+
+- `preview_order` locks the user, validates the cart and replaces any previous preview. It stores a random ID, the cart snapshot and a five-minute expiry.
+- Genie displays the items, total and ETA, then waits for explicit approval. External clients are responsible for obtaining the same human consent. Possession of a valid ID alone cannot prove a human clicked “yes.”
+- `place_order` locks the user again and validates ownership, ID, expiry, cart snapshot and current constraints. A stale or mismatched preview cannot authorize a changed cart.
+- An explicit maximum total is a hard limit. Exceeding the profile's default budget or ₹2,000 triggers a second approval. The first valid submission rotates the ID without creating an order or extending the original expiry.
+- Successful placement consumes the confirmation and clears the cart in the transaction. Two simultaneous submissions of the same ID cannot both create orders.
+
+PostgreSQL uses a user-row lock through `SELECT ... FOR UPDATE`. SQLite uses `BEGIN IMMEDIATE` for writes. Both paths serialize competing checkout attempts.
+
+## Identity, catalogue and shared orders
+
+- **Identity.** Passwords use salted scrypt. Session records store SHA-256 token digests with a 24-hour lifetime. Protected routes derive the user from the bearer token. The order event stream rechecks the session on each loop and stops when it detects expiry or revocation.
+- **Catalogue.** The database preserves raw restaurant descriptions for audit. The serving catalogue excludes them, keeping the eight injected descriptions out of tool results and model context. The commerce layer checks diet, declared allergens, city, availability, quantity, price limits and the single-restaurant cart rule.
+- **Group orders.** A shared link lets guests join. Participant credentials are stored as digests. Item changes require host or participant authorization and ownership checks. The group event stream accepts a host bearer token or participant credential. Import into the host cart applies host restrictions and uses the standard checkout flow.
+- **Storage.** SQLAlchemy maps 15 tables covering users, sessions, catalogue, carts, pending approvals, orders, groups, favourites, conversations and executions. Alembic revisions are under `migrations/versions/`. The seed process preserves the dataset's 120 restaurant IDs and 3,000 dish IDs. SQLite uses WAL, foreign keys and a five-second busy timeout.
+
+## Delivery and order updates
+
+The service computes Haversine distance from the user's coordinates, falling back to the city centre. The default travel speed is 20 km/h and can be changed with `DELIVERY_SPEED_KMPH`.
+
+```text
+dish ETA in minutes = prep_minutes + ceil(distance_km × 60 / speed_kmph)
+cart ETA in minutes = maximum dish ETA in the cart
+```
+
+The simulator derives the stage from elapsed time since placement. Each step defaults to 20 seconds through `STEP_SECONDS`. The simulated timeline is independent of the estimated delivery time.
+
+```mermaid
+stateDiagram-v2
+    PLACED --> ACCEPTED
+    ACCEPTED --> PREPARING
+    PREPARING --> OUT_FOR_DELIVERY
+    OUT_FOR_DELIVERY --> DELIVERED
+    PLACED --> CANCELLED
+    ACCEPTED --> CANCELLED
+```
+
+The server checks the current stage and ownership when cancellation arrives. Once preparation begins, it rejects cancellation. The UI receives updates over `/api/events`. Group activity uses `/api/group/{group_id}/events`.
+
+## Evaluation evidence
+
+These are recorded runs against the supplied and project-authored suites. The MCP judge is the project's own test harness. Hidden competition results are unknown.
+
+| Suite | Local | Render |
+| --- | ---: | ---: |
+| Official dataset | 34/40 | 34/40 |
+| Extended | 10/10 | 10/10 |
+| Multi-turn | 15/15 | 15/15 |
+| MCP scenarios | 15/15 | 15/15 |
+| MCP schema checks | 41/41 | 41/41 |
+| Bonus | 25/25 | 25/25 |
+
+The official suite contained 40 rows with 13 distinct request texts. The Render run reported 85% success, zero detected constraint violations, 2.98 tool calls per case, 2,304.8 ms mean latency and 3,832.7 ms p95 latency. Reported model cost was USD 0 in deterministic mode. Hosting and database costs are outside that metric.
+
+The Windows run recorded 342 pytest passes and one PostgreSQL-specific skip. Local policy tests passed 10/10 and integration checks passed 8/8 groups.
+
+## Walkthrough example — an unavailable bulk order
+
+Official row 5 asks for ten paneer biryanis in Pune. The local catalogue has no matching dish there. Genie asks whether to consider a substitute. The original follow-up lost the proposed search when the user answered “yes.”
+
+The planner now saves the pending alternative in `alternative_text`. Consent to a substitute can lead to a new preview. It cannot place the order. The integration test in `checks.py` exercises that distinction and the two subsequent approvals for a high-value order.
+
+Row 5 still counts as a miss. The follow-up improvement addresses a separate multi-turn failure. Rows 5, 6, 15 and 29 returned clarifications, and rows 20 and 34 returned refusals.
+
+## Deployment and verification
+
+Render serves HTTPS. Neon hosts PostgreSQL. In the tested configuration, the internal MCP client connects to the same service on port 10000. The public hostname must match the MCP host allowlist.
+
+```dotenv
+APP_ENV=production
+GENIE_AGENT_MODE=deterministic
+PORT=10000
+MCP_URL=http://127.0.0.1:10000/mcp
+PUBLIC_ORIGIN=https://twiggy-genie-vmxg.onrender.com
+MCP_ALLOWED_HOSTS=twiggy-genie-vmxg.onrender.com
+```
+
+Set `DATABASE_URL` privately in the deployment environment. Optional model credentials belong in the same secret store. Keep tokens and connection strings out of logs and version control.
+
+From the project root with the Python environment activated, run the following in PowerShell. The evaluation commands create test users and simulated activity.
+
+```powershell
+$base = "https://twiggy-genie-vmxg.onrender.com"
+Invoke-RestMethod "$base/health"
+python examples/mcp_client.py --base-url $base --list-tools
+python evaluate.py --base-url $base --suite mcp
+python evaluate.py --base-url $base --suite official --out remote_official.json
+```
+
+**Verification limits.** The bonus suite accepts live, cached or time-only weather results. Its score alone does not establish live Open-Meteo access or physical microphone operation. The recorded runs used the Python SDK client. A separate Cursor, Claude or Inspector demonstration and live model-provider testing remain unverified here.
