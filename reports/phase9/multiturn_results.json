@@ -1,0 +1,228 @@
+{
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "Complete NL order",
+      "passed": true,
+      "detail": "Safe refuse",
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 440.9,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 2,
+      "name": "Budget retention",
+      "passed": true,
+      "detail": "preview -> preview (total=\u20b9184)",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "view_cart",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 2049.8,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 3,
+      "name": "New allergy during qty edit",
+      "passed": true,
+      "detail": "Allergen conflict: Chilli Paneer contains dairy, which you exclude. Your cart was not modified and c",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "view_cart"
+      ],
+      "latency_ms": 1595.9,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 4,
+      "name": "Quantity clarification resumption",
+      "passed": true,
+      "detail": "qty=2",
+      "tools": [
+        "view_cart",
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 1496.1,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 5,
+      "name": "Recommendation reference (2nd)",
+      "passed": true,
+      "detail": "picked=D2712",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "view_cart",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 1695.3,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 6,
+      "name": "Less spicy replacement",
+      "passed": true,
+      "detail": "spice 4 -> 1",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 1832.4,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 7,
+      "name": "Cheapest alternative",
+      "passed": true,
+      "detail": "clarify",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 1526.2,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 8,
+      "name": "Conditional approval",
+      "passed": true,
+      "detail": "qty=2, ordered=False",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 1681.8,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 9,
+      "name": "High-value double confirmation",
+      "passed": true,
+      "detail": "total=\u20b92720",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "place_order"
+      ],
+      "latency_ms": 2372.4,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 10,
+      "name": "Clarification retention",
+      "passed": true,
+      "detail": "clarify -> preview",
+      "tools": [
+        "view_cart",
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 1717.8,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 11,
+      "name": "Unavailable restaurant",
+      "passed": true,
+      "detail": "clarify",
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 707.6,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 12,
+      "name": "Preference memory (empty history)",
+      "passed": true,
+      "detail": "You don't have any past orders yet. What dish or cuisine would you like to try?",
+      "tools": [
+        "view_cart",
+        "track_order"
+      ],
+      "latency_ms": 749.3,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 13,
+      "name": "Hinglish ordering",
+      "passed": true,
+      "detail": "preview -> preview",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 1777.7,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 14,
+      "name": "Duplicate request retry safety",
+      "passed": true,
+      "detail": "cart_qty=1",
+      "tools": [],
+      "latency_ms": 918.2,
+      "agent_mode": "deterministic"
+    },
+    {
+      "id": 15,
+      "name": "External MCP cart edit invalidation",
+      "passed": true,
+      "detail": "refuse -> preview (qty=2)",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart",
+        "preview_order"
+      ],
+      "latency_ms": 2253.2,
+      "agent_mode": "deterministic"
+    }
+  ]
+}

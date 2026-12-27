@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Twiggy Genie — AI Food Ordering</title>
+  <link rel="icon" type="image/svg+xml" href="/static/assets/logo/twiggy-genie-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/tokens.css?v=1">
+  <link rel="stylesheet" href="/static/css/base.css?v=1">
+  <link rel="stylesheet" href="/static/css/animations.css?v=1">
+  <link rel="stylesheet" href="/static/css/layout.css?v=1">
+  <link rel="stylesheet" href="/static/css/sidebar.css?v=1">
+  <link rel="stylesheet" href="/static/css/chat.css?v=1">
+  <link rel="stylesheet" href="/static/css/food-cards.css?v=1">
+  <link rel="stylesheet" href="/static/css/cart.css?v=1">
+  <link rel="stylesheet" href="/static/css/orders.css?v=1">
+  <link rel="stylesheet" href="/static/css/authentication.css?v=1">
+  <link rel="stylesheet" href="/static/css/dark-theme.css?v=1">
+  <link rel="stylesheet" href="/static/css/responsive.css?v=1">
+</head>
+<body>
+  <!-- Split-screen Authentication View (Login / Registration / Instant Demo) -->
+  <div id="authScreen" class="auth-screen" hidden>
+    <div class="auth-visual">
+      <img class="auth-visual-img" src="/static/assets/food/auth-hero.jpg" alt="Curated spread of Indian biryani, dosa, pani puri, and curry">
+      <div class="auth-visual-scrim"></div>
+      <div class="auth-visual-content auth-brand-light">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>
+        </span>
+        <span class="brand-word">twiggy</span>
+        <span class="brand-badge">Genie</span>
+      </div>
+      <div class="auth-visual-content auth-headline">
+        <h2>Your next meal is just a conversation away.</h2>
+        <p>Discover safe, personalized dishes across six Indian cities with dietary, allergy, and budget checks built right in.</p>
+        <div class="auth-points">
+          <span class="auth-point">Allergy-aware search</span>
+          <span class="auth-point">Live order tracking</span>
+          <span class="auth-point">6 Indian cities</span>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-pane">
+      <div id="authFormCard" class="auth-card"></div>
+    </div>
+  </div>
+
+  <!-- Main Three-Section Workspace -->
+  <div id="appShell" class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-top">
+        <a class="brand" href="/" onclick="return false;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-word">twiggy</span>
+            <span class="brand-badge">Genie</span>
+          </span>
+        </a>
+        <button id="collapseSidebarBtn" class="btn-icon" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+      </div>
+
+      <button id="newChatBtn" type="button" class="new-chat-btn">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="nav-label">New Chat</span>
+      </button>
+
+      <nav class="sidebar-nav" aria-label="Sections">
+        <button type="button" class="nav-item active" data-nav="chat">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>
+          <span class="nav-label">Ask Genie</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="discover">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
+          <span class="nav-label">Discover Food</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="restaurants">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v11H4V9Z"/><path d="M9 20v-6h6v6"/></svg>
+          <span class="nav-label">Restaurants</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="orders">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="16.5" r="3"/><circle cx="17.5" cy="16.5" r="3"/><path d="M6.5 16.5L10 9h4l3.5 7.5M10 9l-2-3M14 9l2-1"/></svg>
+          <span class="nav-label">My Orders</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="favourites">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.8 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.8 1.5-1.7 3.2-2.8 5.2-2.8 3.6 0 5.8 3.3 4.3 6.8-2 4.5-9.5 9.2-9.5 9.2Z"/></svg>
+          <span class="nav-label">Favourites</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="group">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14a5 5 0 0 1 4 5"/></svg>
+          <span class="nav-label">Group Order</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="history">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="nav-label">Order History</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">Recent Conversations</div>
+      <div id="recentConversations" class="recent-list scroll-y"></div>
+
+      <div class="sidebar-bottom">
+        <button id="navDevMode" type="button" class="nav-item">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span class="nav-label">Developer Mode</span>
+        </button>
+        <button id="themeToggleBtn" type="button" class="nav-item">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <span class="nav-label">Dark mode</span>
+        </button>
+        <button id="navSettingsBtn" type="button" class="nav-item">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span class="nav-label">Settings</span>
+        </button>
+
+        <div class="user-tile">
+          <span id="sidebarAvatar" class="avatar">TG</span>
+          <div class="user-tile-info">
+            <span id="sidebarUserName" class="user-tile-name">Twiggy User</span>
+            <span id="sidebarUserLoc" class="user-tile-loc">Bengaluru</span>
+          </div>
+          <button id="logoutBtn" type="button" class="btn-icon user-tile-logout" aria-label="Sign out" title="Sign out">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Workspace -->
+    <main class="center-pane">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" type="button" class="btn-icon" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span id="pageTitle" class="page-title">Twiggy Genie</span>
+        </div>
+
+        <div class="topbar-right">
+          <button id="locationBtn" type="button" class="location-btn" title="Change delivery location">
+            <span class="loc-pin">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </span>
+            <span class="loc-meta">
+              <span class="loc-label">Delivering to</span>
+              <span id="topCity" class="loc-city">Bengaluru</span>
+            </span>
+          </button>
+
+          <span id="topDiet" class="diet-badge">veg</span>
+
+          <button id="notifBtn" type="button" class="btn-icon notif-btn" aria-label="Order updates" title="Order updates">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="notifDot" class="notif-dot" hidden></span>
+          </button>
+
+          <button id="topAvatarBtn" type="button" class="avatar" aria-label="Profile settings" title="Profile & preferences">
+            <span id="topAvatar">TG</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="viewScroll" class="view-scroll scroll-y"></div>
+
+      <button id="scrollLatestBtn" type="button" class="scroll-latest-btn" hidden>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+        Latest
+      </button>
+
+      <!-- Floating Chat Composer -->
+      <div id="composerDock" class="composer-dock">
+        <form id="composerForm" class="composer">
+          <textarea id="composerInput" rows="1" maxlength="500" placeholder="Ask Genie to find your next meal…" aria-label="Message Genie"></textarea>
+          <div id="voiceWave" class="voice-wave" hidden aria-label="Listening">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="composer-actions">
+            <button id="composerPrefBtn" type="button" class="btn-icon" aria-label="Food preferences" title="Food preferences">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2" fill="var(--surface)"/><circle cx="15" cy="17" r="2" fill="var(--surface)"/></svg>
+            </button>
+            <button id="composerMicBtn" type="button" class="btn-icon mic-btn" aria-label="Voice input" title="Voice input">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </button>
+            <button id="composerSend" type="submit" class="composer-send" aria-label="Send message" title="Send message">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
+          </div>
+        </form>
+        <div class="composer-hint">
+          <span>Enter to send · Shift+Enter for new line</span>
+          <span>Simulated orders · No real payments</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Sidebar — Smart Live Cart -->
+    <aside class="cart-pane" aria-label="Shopping cart">
+      <div class="cart-head">
+        <div class="cart-head-title">
+          <h2>Your cart</h2>
+          <span id="cartCount" class="cart-count-badge">0</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <button id="cartClearBtn" type="button" class="btn btn-ghost btn-sm" hidden>Clear</button>
+          <button id="mobileCartCloseBtn" type="button" class="btn-icon" aria-label="Close cart">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="cartScroll" class="cart-scroll scroll-y"></div>
+      <div id="cartFoot" class="cart-foot"></div>
+    </aside>
+  </div>
+
+  <!-- Mobile Backdrop, Floating Cart Pill & Bottom Navigation -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <button id="mobileCartBar" type="button" class="mobile-cart-bar" hidden></button>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-btn active" data-mnav="chat">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-mnav="discover">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
+      <span>Explore</span>
+    </button>
+    <button type="button" class="mobile-nav-btn genie-center" data-mnav="chat" aria-label="Ask Genie">
+      <span class="genie-fab">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>
+      </span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-mnav="orders">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+      <span>Orders</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-mnav="profile">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- Profile & Preferences Modal -->
+  <dialog id="profileDialog" class="tg-dialog">
+    <div class="dialog-head">
+      <h2>Profile &amp; Preferences</h2>
+      <button type="button" class="btn-icon" data-close-dialog aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="profileDialogBody"></div>
+  </dialog>
+
+  <!-- Destructive Cancel Order Confirmation Dialog -->
+  <dialog id="confirmCancelDialog" class="tg-dialog" style="max-width:420px">
+    <div class="dialog-head">
+      <h2>Cancel order?</h2>
+      <button type="button" class="btn-icon" data-close-dialog aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p id="cancelOrderSummary" class="secondary" style="font-size:14px;margin-bottom:12px"></p>
+    <div id="cancelOrderErr" class="err-text" role="alert"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+      <button type="button" class="btn" data-close-dialog>Keep order</button>
+      <button id="confirmCancelOrderBtn" type="button" class="btn btn-danger">Yes, cancel order</button>
+    </div>
+  </dialog>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/static/js/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "operations": {
+    "eval_token": {
+      "count": 15,
+      "avg_ms": 3.73,
+      "median_ms": 3.76,
+      "p95_ms": 4.45,
+      "max_ms": 4.45
+    },
+    "search_restaurants": {
+      "count": 15,
+      "avg_ms": 13.35,
+      "median_ms": 13.11,
+      "p95_ms": 17.85,
+      "max_ms": 17.85
+    },
+    "get_menu": {
+      "count": 15,
+      "avg_ms": 6.36,
+      "median_ms": 6.08,
+      "p95_ms": 8.08,
+      "max_ms": 8.08
+    },
+    "add_to_cart": {
+      "count": 15,
+      "avg_ms": 6.54,
+      "median_ms": 6.64,
+      "p95_ms": 7.3,
+      "max_ms": 7.3
+    },
+    "view_cart": {
+      "count": 15,
+      "avg_ms": 5.08,
+      "median_ms": 5.08,
+      "p95_ms": 6.35,
+      "max_ms": 6.35
+    },
+    "preview_order": {
+      "count": 15,
+      "avg_ms": 6.13,
+      "median_ms": 6.04,
+      "p95_ms": 7.77,
+      "max_ms": 7.77
+    },
+    "place_order_cycle": {
+      "count": 15,
+      "avg_ms": 7.15,
+      "median_ms": 7.02,
+      "p95_ms": 8.7,
+      "max_ms": 8.7
+    },
+    "track_order": {
+      "count": 15,
+      "avg_ms": 4.1,
+      "median_ms": 3.81,
+      "p95_ms": 5.12,
+      "max_ms": 5.12
+    },
+    "health": {
+      "count": 15,
+      "avg_ms": 2.3,
+      "median_ms": 2.04,
+      "p95_ms": 5.49,
+      "max_ms": 5.49
+    }
+  },
+  "concurrency": {
+    "5_users": {
+      "count": 5,
+      "avg_ms": 838.43,
+      "median_ms": 839.95,
+      "p95_ms": 857.61,
+      "max_ms": 857.61
+    },
+    "10_users": {
+      "count": 10,
+      "avg_ms": 1140.07,
+      "median_ms": 1161.66,
+      "p95_ms": 1195.56,
+      "max_ms": 1195.56
+    }
+  },
+  "environment": "local-sqlite-wal"
+}

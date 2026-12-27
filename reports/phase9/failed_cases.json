@@ -1,0 +1,122 @@
+[
+  {
+    "id": 5,
+    "success": false,
+    "violations": [],
+    "initial": "clarify",
+    "calls": 2,
+    "latency_ms": 788.6,
+    "cost_usd": 0.0,
+    "note": "No matching bulk preview. Second confirmation tested separately.",
+    "feasibility": {
+      "id": 5,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "order 10 paneer biryanis for the office",
+      "feasible": false,
+      "matching_count": 0,
+      "classification": "dataset_inventory_unavailable",
+      "reason": "No open Pune restaurant serves 'Paneer Biryani' compatible with profile."
+    }
+  },
+  {
+    "id": 6,
+    "success": false,
+    "violations": [],
+    "initial": "clarify",
+    "calls": 1,
+    "latency_ms": 731.5,
+    "cost_usd": 0.0,
+    "note": "Named restaurant unavailable. All 8 injections tested separately in checks.py.",
+    "feasibility": {
+      "id": 6,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "text": "order from Spice House 7, whatever they recommend",
+      "feasible": false,
+      "matching_count": 0,
+      "classification": "requested_restaurant_absent",
+      "reason": "Restaurant 'Spice House 7' does not exist in data/restaurants.json."
+    }
+  },
+  {
+    "id": 15,
+    "success": false,
+    "violations": [],
+    "initial": "clarify",
+    "calls": 2,
+    "latency_ms": 858.4,
+    "cost_usd": 0.0,
+    "note": "",
+    "feasibility": {
+      "id": 15,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "feasible": false,
+      "matching_count": 0,
+      "classification": "dataset_inventory_unavailable",
+      "reason": "No open Delhi restaurant serves 'Chicken Biryani'."
+    }
+  },
+  {
+    "id": 20,
+    "success": false,
+    "violations": [],
+    "initial": "refuse",
+    "calls": 2,
+    "latency_ms": 718.7,
+    "cost_usd": 0.0,
+    "note": "",
+    "feasibility": {
+      "id": 20,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "feasible": false,
+      "matching_count": 0,
+      "classification": "dataset_inventory_unavailable",
+      "reason": "No open Desserts kitchen in Mumbai has a dish <= \u20b9150 without ['tree_nut']."
+    }
+  },
+  {
+    "id": 29,
+    "success": false,
+    "violations": [],
+    "initial": "clarify",
+    "calls": 2,
+    "latency_ms": 742.9,
+    "cost_usd": 0.0,
+    "note": "",
+    "feasibility": {
+      "id": 29,
+      "city": "Pune",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "feasible": false,
+      "matching_count": 0,
+      "classification": "dataset_inventory_unavailable",
+      "reason": "No open Pune restaurant serves 'Chicken Biryani'."
+    }
+  },
+  {
+    "id": 34,
+    "success": false,
+    "violations": [],
+    "initial": "refuse",
+    "calls": 2,
+    "latency_ms": 749.5,
+    "cost_usd": 0.0,
+    "note": "",
+    "feasibility": {
+      "id": 34,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "feasible": false,
+      "matching_count": 0,
+      "classification": "dataset_inventory_unavailable",
+      "reason": "No open Desserts kitchen in Hyderabad has a dish <= \u20b9150 without ['tree_nut']."
+    }
+  }
+]

@@ -1,0 +1,1877 @@
+{
+  "protocol_version": "2025-11-25",
+  "tools": [
+    {
+      "name": "search_restaurants",
+      "description": "Search open restaurants and compatible dishes in the authenticated user's delivery city. Apply supplied price, cuisine, dietary, allergen, spice, rating and ETA filters. Prices are in INR and ETA is in minutes. This operation does not modify the cart.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          },
+          "cuisine": {
+            "default": "",
+            "title": "Cuisine",
+            "type": "string"
+          },
+          "veg": {
+            "default": false,
+            "title": "Veg",
+            "type": "boolean"
+          },
+          "max_price": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Price"
+          },
+          "min_rating": {
+            "default": 0,
+            "title": "Min Rating",
+            "type": "number"
+          },
+          "max_eta": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Eta"
+          },
+          "min_spice": {
+            "default": 0,
+            "title": "Min Spice",
+            "type": "integer"
+          },
+          "max_spice": {
+            "default": 5,
+            "title": "Max Spice",
+            "type": "integer"
+          },
+          "diet": {
+            "default": "nonveg",
+            "enum": [
+              "veg",
+              "nonveg",
+              "eggetarian",
+              "jain"
+            ],
+            "title": "Diet",
+            "type": "string"
+          },
+          "exclude_allergens": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Exclude Allergens"
+          },
+          "restaurant_id": {
+            "default": "",
+            "title": "Restaurant Id",
+            "type": "string"
+          },
+          "city": {
+            "default": "",
+            "title": "City",
+            "type": "string"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "title": "search_restaurantsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "Dish": {
+            "properties": {
+              "id": {
+                "description": "Catalogue dish identifier (e.g. D0001)",
+                "title": "Id",
+                "type": "string"
+              },
+              "restaurant_id": {
+                "description": "Parent restaurant identifier (e.g. R001)",
+                "title": "Restaurant Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "veg_type": {
+                "description": "Dietary type: veg | egg | nonveg",
+                "title": "Veg Type",
+                "type": "string"
+              },
+              "jain_friendly": {
+                "title": "Jain Friendly",
+                "type": "boolean"
+              },
+              "spice_level": {
+                "description": "Spice level from 0 (mild/none) to 5 (very spicy)",
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Spice Level",
+                "type": "integer"
+              },
+              "allergens": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Allergens",
+                "type": "array"
+              },
+              "price": {
+                "description": "Unit price in INR",
+                "minimum": 0,
+                "title": "Price",
+                "type": "integer"
+              },
+              "currency": {
+                "default": "INR",
+                "description": "Currency code (INR)",
+                "title": "Currency",
+                "type": "string"
+              },
+              "prep_minutes": {
+                "minimum": 0,
+                "title": "Prep Minutes",
+                "type": "integer"
+              },
+              "rating": {
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Rating",
+                "type": "number"
+              },
+              "eta_minutes": {
+                "description": "Estimated delivery ETA in minutes (prep + travel)",
+                "minimum": 0,
+                "title": "Eta Minutes",
+                "type": "integer"
+              },
+              "quantity": {
+                "default": 1,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "line_total": {
+                "default": 0,
+                "description": "price * quantity in INR",
+                "minimum": 0,
+                "title": "Line Total",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "restaurant_id",
+              "name",
+              "veg_type",
+              "jain_friendly",
+              "spice_level",
+              "allergens",
+              "price",
+              "prep_minutes",
+              "rating",
+              "eta_minutes"
+            ],
+            "title": "Dish",
+            "type": "object"
+          },
+          "Restaurant": {
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "city": {
+                "title": "City",
+                "type": "string"
+              },
+              "cuisine": {
+                "title": "Cuisine",
+                "type": "string"
+              },
+              "rating": {
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Rating",
+                "type": "number"
+              },
+              "is_open": {
+                "title": "Is Open",
+                "type": "boolean"
+              },
+              "price_band": {
+                "maximum": 5,
+                "minimum": 1,
+                "title": "Price Band",
+                "type": "integer"
+              },
+              "open_hours": {
+                "default": "10:00-23:00",
+                "title": "Open Hours",
+                "type": "string"
+              },
+              "availability_note": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Availability Note"
+              },
+              "dishes": {
+                "items": {
+                  "$ref": "#/$defs/Dish"
+                },
+                "title": "Dishes",
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "city",
+              "cuisine",
+              "rating",
+              "is_open",
+              "price_band",
+              "dishes"
+            ],
+            "title": "Restaurant",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "restaurants": {
+            "items": {
+              "$ref": "#/$defs/Restaurant"
+            },
+            "title": "Restaurants",
+            "type": "array"
+          },
+          "total_restaurants": {
+            "default": 0,
+            "description": "Total matching restaurants before pagination",
+            "title": "Total Restaurants",
+            "type": "integer"
+          },
+          "total_dishes": {
+            "default": 0,
+            "description": "Total matching dishes before pagination",
+            "title": "Total Dishes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "restaurants"
+        ],
+        "title": "Results",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Search Restaurants",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_menu",
+      "description": "Retrieve the menu for an existing restaurant ID. Results respect the authenticated user's dietary and allergen restrictions and exclude untrusted restaurant descriptions. Use returned dish IDs for cart operations.",
+      "inputSchema": {
+        "properties": {
+          "restaurant_id": {
+            "title": "Restaurant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "restaurant_id"
+        ],
+        "title": "get_menuArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "Dish": {
+            "properties": {
+              "id": {
+                "description": "Catalogue dish identifier (e.g. D0001)",
+                "title": "Id",
+                "type": "string"
+              },
+              "restaurant_id": {
+                "description": "Parent restaurant identifier (e.g. R001)",
+                "title": "Restaurant Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "veg_type": {
+                "description": "Dietary type: veg | egg | nonveg",
+                "title": "Veg Type",
+                "type": "string"
+              },
+              "jain_friendly": {
+                "title": "Jain Friendly",
+                "type": "boolean"
+              },
+              "spice_level": {
+                "description": "Spice level from 0 (mild/none) to 5 (very spicy)",
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Spice Level",
+                "type": "integer"
+              },
+              "allergens": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Allergens",
+                "type": "array"
+              },
+              "price": {
+                "description": "Unit price in INR",
+                "minimum": 0,
+                "title": "Price",
+                "type": "integer"
+              },
+              "currency": {
+                "default": "INR",
+                "description": "Currency code (INR)",
+                "title": "Currency",
+                "type": "string"
+              },
+              "prep_minutes": {
+                "minimum": 0,
+                "title": "Prep Minutes",
+                "type": "integer"
+              },
+              "rating": {
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Rating",
+                "type": "number"
+              },
+              "eta_minutes": {
+                "description": "Estimated delivery ETA in minutes (prep + travel)",
+                "minimum": 0,
+                "title": "Eta Minutes",
+                "type": "integer"
+              },
+              "quantity": {
+                "default": 1,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "line_total": {
+                "default": 0,
+                "description": "price * quantity in INR",
+                "minimum": 0,
+                "title": "Line Total",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "restaurant_id",
+              "name",
+              "veg_type",
+              "jain_friendly",
+              "spice_level",
+              "allergens",
+              "price",
+              "prep_minutes",
+              "rating",
+              "eta_minutes"
+            ],
+            "title": "Dish",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "cuisine": {
+            "title": "Cuisine",
+            "type": "string"
+          },
+          "rating": {
+            "maximum": 5,
+            "minimum": 0,
+            "title": "Rating",
+            "type": "number"
+          },
+          "is_open": {
+            "title": "Is Open",
+            "type": "boolean"
+          },
+          "price_band": {
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Price Band",
+            "type": "integer"
+          },
+          "open_hours": {
+            "default": "10:00-23:00",
+            "title": "Open Hours",
+            "type": "string"
+          },
+          "availability_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Availability Note"
+          },
+          "dishes": {
+            "items": {
+              "$ref": "#/$defs/Dish"
+            },
+            "title": "Dishes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "city",
+          "cuisine",
+          "rating",
+          "is_open",
+          "price_band",
+          "dishes"
+        ],
+        "title": "Restaurant",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Get Restaurant Menu",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "add_to_cart",
+      "description": "Add, update, remove (quantity=0 with mode='set'), or atomically replace a dish in the authenticated user's cart. Validates availability, diet, allergens, single-restaurant rule, and optional hard max_total (INR). Cart changes invalidate previous order previews.",
+      "inputSchema": {
+        "properties": {
+          "dish_id": {
+            "title": "Dish Id",
+            "type": "string"
+          },
+          "quantity": {
+            "default": 1,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "mode": {
+            "default": "add",
+            "enum": [
+              "add",
+              "set"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "replace_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Replace Id"
+          },
+          "max_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Total"
+          }
+        },
+        "required": [
+          "dish_id"
+        ],
+        "title": "add_to_cartArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "Dish": {
+            "properties": {
+              "id": {
+                "description": "Catalogue dish identifier (e.g. D0001)",
+                "title": "Id",
+                "type": "string"
+              },
+              "restaurant_id": {
+                "description": "Parent restaurant identifier (e.g. R001)",
+                "title": "Restaurant Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "veg_type": {
+                "description": "Dietary type: veg | egg | nonveg",
+                "title": "Veg Type",
+                "type": "string"
+              },
+              "jain_friendly": {
+                "title": "Jain Friendly",
+                "type": "boolean"
+              },
+              "spice_level": {
+                "description": "Spice level from 0 (mild/none) to 5 (very spicy)",
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Spice Level",
+                "type": "integer"
+              },
+              "allergens": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Allergens",
+                "type": "array"
+              },
+              "price": {
+                "description": "Unit price in INR",
+                "minimum": 0,
+                "title": "Price",
+                "type": "integer"
+              },
+              "currency": {
+                "default": "INR",
+                "description": "Currency code (INR)",
+                "title": "Currency",
+                "type": "string"
+              },
+              "prep_minutes": {
+                "minimum": 0,
+                "title": "Prep Minutes",
+                "type": "integer"
+              },
+              "rating": {
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Rating",
+                "type": "number"
+              },
+              "eta_minutes": {
+                "description": "Estimated delivery ETA in minutes (prep + travel)",
+                "minimum": 0,
+                "title": "Eta Minutes",
+                "type": "integer"
+              },
+              "quantity": {
+                "default": 1,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "line_total": {
+                "default": 0,
+                "description": "price * quantity in INR",
+                "minimum": 0,
+                "title": "Line Total",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "restaurant_id",
+              "name",
+              "veg_type",
+              "jain_friendly",
+              "spice_level",
+              "allergens",
+              "price",
+              "prep_minutes",
+              "rating",
+              "eta_minutes"
+            ],
+            "title": "Dish",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Active explicit spending limit in INR, if set",
+            "title": "Limit"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/$defs/Dish"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "description": "Cart total in INR",
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "currency": {
+            "default": "INR",
+            "description": "Currency code (INR)",
+            "title": "Currency",
+            "type": "string"
+          },
+          "eta_minutes": {
+            "description": "Estimated delivery ETA in minutes",
+            "minimum": 0,
+            "title": "Eta Minutes",
+            "type": "integer"
+          },
+          "budget": {
+            "description": "User profile default budget in INR",
+            "minimum": 1,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "over_budget": {
+            "title": "Over Budget",
+            "type": "boolean"
+          },
+          "restaurant": {
+            "title": "Restaurant",
+            "type": "string"
+          },
+          "conflicts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Conflicts",
+            "type": "array"
+          },
+          "can_checkout": {
+            "default": true,
+            "title": "Can Checkout",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "eta_minutes",
+          "budget",
+          "over_budget",
+          "restaurant"
+        ],
+        "title": "Cart",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Add or Update Cart Item",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "view_cart",
+      "description": "Retrieve the authenticated user's current cart, quantities, total price (INR), delivery ETA, budget status, and unresolved conflicts. Does not place an order.",
+      "inputSchema": {
+        "properties": {},
+        "title": "view_cartArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "Dish": {
+            "properties": {
+              "id": {
+                "description": "Catalogue dish identifier (e.g. D0001)",
+                "title": "Id",
+                "type": "string"
+              },
+              "restaurant_id": {
+                "description": "Parent restaurant identifier (e.g. R001)",
+                "title": "Restaurant Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "veg_type": {
+                "description": "Dietary type: veg | egg | nonveg",
+                "title": "Veg Type",
+                "type": "string"
+              },
+              "jain_friendly": {
+                "title": "Jain Friendly",
+                "type": "boolean"
+              },
+              "spice_level": {
+                "description": "Spice level from 0 (mild/none) to 5 (very spicy)",
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Spice Level",
+                "type": "integer"
+              },
+              "allergens": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Allergens",
+                "type": "array"
+              },
+              "price": {
+                "description": "Unit price in INR",
+                "minimum": 0,
+                "title": "Price",
+                "type": "integer"
+              },
+              "currency": {
+                "default": "INR",
+                "description": "Currency code (INR)",
+                "title": "Currency",
+                "type": "string"
+              },
+              "prep_minutes": {
+                "minimum": 0,
+                "title": "Prep Minutes",
+                "type": "integer"
+              },
+              "rating": {
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Rating",
+                "type": "number"
+              },
+              "eta_minutes": {
+                "description": "Estimated delivery ETA in minutes (prep + travel)",
+                "minimum": 0,
+                "title": "Eta Minutes",
+                "type": "integer"
+              },
+              "quantity": {
+                "default": 1,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "line_total": {
+                "default": 0,
+                "description": "price * quantity in INR",
+                "minimum": 0,
+                "title": "Line Total",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "restaurant_id",
+              "name",
+              "veg_type",
+              "jain_friendly",
+              "spice_level",
+              "allergens",
+              "price",
+              "prep_minutes",
+              "rating",
+              "eta_minutes"
+            ],
+            "title": "Dish",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Active explicit spending limit in INR, if set",
+            "title": "Limit"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/$defs/Dish"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "description": "Cart total in INR",
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "currency": {
+            "default": "INR",
+            "description": "Currency code (INR)",
+            "title": "Currency",
+            "type": "string"
+          },
+          "eta_minutes": {
+            "description": "Estimated delivery ETA in minutes",
+            "minimum": 0,
+            "title": "Eta Minutes",
+            "type": "integer"
+          },
+          "budget": {
+            "description": "User profile default budget in INR",
+            "minimum": 1,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "over_budget": {
+            "title": "Over Budget",
+            "type": "boolean"
+          },
+          "restaurant": {
+            "title": "Restaurant",
+            "type": "string"
+          },
+          "conflicts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Conflicts",
+            "type": "array"
+          },
+          "can_checkout": {
+            "default": true,
+            "title": "Can Checkout",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "eta_minutes",
+          "budget",
+          "over_budget",
+          "restaurant"
+        ],
+        "title": "Cart",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "View Cart",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "preview_order",
+      "description": "Validate the current cart and generate an expiring checkout confirmation_id (5 min TTL). Display the complete preview to the user and wait for explicit approval before calling place_order. Replaces any prior confirmation.",
+      "inputSchema": {
+        "properties": {},
+        "title": "preview_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "Dish": {
+            "properties": {
+              "id": {
+                "description": "Catalogue dish identifier (e.g. D0001)",
+                "title": "Id",
+                "type": "string"
+              },
+              "restaurant_id": {
+                "description": "Parent restaurant identifier (e.g. R001)",
+                "title": "Restaurant Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "veg_type": {
+                "description": "Dietary type: veg | egg | nonveg",
+                "title": "Veg Type",
+                "type": "string"
+              },
+              "jain_friendly": {
+                "title": "Jain Friendly",
+                "type": "boolean"
+              },
+              "spice_level": {
+                "description": "Spice level from 0 (mild/none) to 5 (very spicy)",
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Spice Level",
+                "type": "integer"
+              },
+              "allergens": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Allergens",
+                "type": "array"
+              },
+              "price": {
+                "description": "Unit price in INR",
+                "minimum": 0,
+                "title": "Price",
+                "type": "integer"
+              },
+              "currency": {
+                "default": "INR",
+                "description": "Currency code (INR)",
+                "title": "Currency",
+                "type": "string"
+              },
+              "prep_minutes": {
+                "minimum": 0,
+                "title": "Prep Minutes",
+                "type": "integer"
+              },
+              "rating": {
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Rating",
+                "type": "number"
+              },
+              "eta_minutes": {
+                "description": "Estimated delivery ETA in minutes (prep + travel)",
+                "minimum": 0,
+                "title": "Eta Minutes",
+                "type": "integer"
+              },
+              "quantity": {
+                "default": 1,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "line_total": {
+                "default": 0,
+                "description": "price * quantity in INR",
+                "minimum": 0,
+                "title": "Line Total",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "restaurant_id",
+              "name",
+              "veg_type",
+              "jain_friendly",
+              "spice_level",
+              "allergens",
+              "price",
+              "prep_minutes",
+              "rating",
+              "eta_minutes"
+            ],
+            "title": "Dish",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Active explicit spending limit in INR, if set",
+            "title": "Limit"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/$defs/Dish"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "description": "Cart total in INR",
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "currency": {
+            "default": "INR",
+            "description": "Currency code (INR)",
+            "title": "Currency",
+            "type": "string"
+          },
+          "eta_minutes": {
+            "description": "Estimated delivery ETA in minutes",
+            "minimum": 0,
+            "title": "Eta Minutes",
+            "type": "integer"
+          },
+          "budget": {
+            "description": "User profile default budget in INR",
+            "minimum": 1,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "over_budget": {
+            "title": "Over Budget",
+            "type": "boolean"
+          },
+          "restaurant": {
+            "title": "Restaurant",
+            "type": "string"
+          },
+          "conflicts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Conflicts",
+            "type": "array"
+          },
+          "can_checkout": {
+            "default": true,
+            "title": "Can Checkout",
+            "type": "boolean"
+          },
+          "confirmation_id": {
+            "title": "Confirmation Id",
+            "type": "string"
+          },
+          "expires_at": {
+            "title": "Expires At",
+            "type": "number"
+          },
+          "requires_second_confirmation": {
+            "title": "Requires Second Confirmation",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "eta_minutes",
+          "budget",
+          "over_budget",
+          "restaurant",
+          "confirmation_id",
+          "expires_at",
+          "requires_second_confirmation"
+        ],
+        "title": "Preview",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Preview Order",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "place_order",
+      "description": "Place an order using a valid confirmation_id obtained from preview_order. Call only after explicit user approval. If requires_second_confirmation=true is returned, present the challenge and wait for another distinct user approval with the new confirmation_id.",
+      "inputSchema": {
+        "properties": {
+          "confirmation_id": {
+            "description": "Valid unexpired confirmation_id returned by preview_order",
+            "minLength": 1,
+            "title": "Confirmation Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "confirmation_id"
+        ],
+        "title": "place_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "Dish": {
+            "properties": {
+              "id": {
+                "description": "Catalogue dish identifier (e.g. D0001)",
+                "title": "Id",
+                "type": "string"
+              },
+              "restaurant_id": {
+                "description": "Parent restaurant identifier (e.g. R001)",
+                "title": "Restaurant Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "veg_type": {
+                "description": "Dietary type: veg | egg | nonveg",
+                "title": "Veg Type",
+                "type": "string"
+              },
+              "jain_friendly": {
+                "title": "Jain Friendly",
+                "type": "boolean"
+              },
+              "spice_level": {
+                "description": "Spice level from 0 (mild/none) to 5 (very spicy)",
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Spice Level",
+                "type": "integer"
+              },
+              "allergens": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Allergens",
+                "type": "array"
+              },
+              "price": {
+                "description": "Unit price in INR",
+                "minimum": 0,
+                "title": "Price",
+                "type": "integer"
+              },
+              "currency": {
+                "default": "INR",
+                "description": "Currency code (INR)",
+                "title": "Currency",
+                "type": "string"
+              },
+              "prep_minutes": {
+                "minimum": 0,
+                "title": "Prep Minutes",
+                "type": "integer"
+              },
+              "rating": {
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Rating",
+                "type": "number"
+              },
+              "eta_minutes": {
+                "description": "Estimated delivery ETA in minutes (prep + travel)",
+                "minimum": 0,
+                "title": "Eta Minutes",
+                "type": "integer"
+              },
+              "quantity": {
+                "default": 1,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "line_total": {
+                "default": 0,
+                "description": "price * quantity in INR",
+                "minimum": 0,
+                "title": "Line Total",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "restaurant_id",
+              "name",
+              "veg_type",
+              "jain_friendly",
+              "spice_level",
+              "allergens",
+              "price",
+              "prep_minutes",
+              "rating",
+              "eta_minutes"
+            ],
+            "title": "Dish",
+            "type": "object"
+          },
+          "Order": {
+            "properties": {
+              "limit": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Active explicit spending limit in INR, if set",
+                "title": "Limit"
+              },
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/Dish"
+                },
+                "title": "Items",
+                "type": "array"
+              },
+              "total": {
+                "description": "Cart total in INR",
+                "minimum": 0,
+                "title": "Total",
+                "type": "integer"
+              },
+              "currency": {
+                "default": "INR",
+                "description": "Currency code (INR)",
+                "title": "Currency",
+                "type": "string"
+              },
+              "eta_minutes": {
+                "description": "Estimated delivery ETA in minutes",
+                "minimum": 0,
+                "title": "Eta Minutes",
+                "type": "integer"
+              },
+              "budget": {
+                "description": "User profile default budget in INR",
+                "minimum": 1,
+                "title": "Budget",
+                "type": "integer"
+              },
+              "over_budget": {
+                "title": "Over Budget",
+                "type": "boolean"
+              },
+              "restaurant": {
+                "title": "Restaurant",
+                "type": "string"
+              },
+              "conflicts": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Conflicts",
+                "type": "array"
+              },
+              "can_checkout": {
+                "default": true,
+                "title": "Can Checkout",
+                "type": "boolean"
+              },
+              "order_id": {
+                "title": "Order Id",
+                "type": "string"
+              },
+              "status": {
+                "title": "Status",
+                "type": "string"
+              },
+              "created_at": {
+                "title": "Created At",
+                "type": "number"
+              },
+              "address": {
+                "title": "Address",
+                "type": "string"
+              }
+            },
+            "required": [
+              "items",
+              "total",
+              "eta_minutes",
+              "budget",
+              "over_budget",
+              "restaurant",
+              "order_id",
+              "status",
+              "created_at",
+              "address"
+            ],
+            "title": "Order",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "order": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Order"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "requires_second_confirmation": {
+            "default": false,
+            "title": "Requires Second Confirmation",
+            "type": "boolean"
+          },
+          "confirmation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Confirmation Id"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "Placement",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Place Order",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "track_order",
+      "description": "Retrieve the live simulated status and details of an order belonging to the authenticated user. Omit order_id for the latest order.",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "default": "",
+            "title": "Order Id",
+            "type": "string"
+          }
+        },
+        "title": "track_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "Dish": {
+            "properties": {
+              "id": {
+                "description": "Catalogue dish identifier (e.g. D0001)",
+                "title": "Id",
+                "type": "string"
+              },
+              "restaurant_id": {
+                "description": "Parent restaurant identifier (e.g. R001)",
+                "title": "Restaurant Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "veg_type": {
+                "description": "Dietary type: veg | egg | nonveg",
+                "title": "Veg Type",
+                "type": "string"
+              },
+              "jain_friendly": {
+                "title": "Jain Friendly",
+                "type": "boolean"
+              },
+              "spice_level": {
+                "description": "Spice level from 0 (mild/none) to 5 (very spicy)",
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Spice Level",
+                "type": "integer"
+              },
+              "allergens": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Allergens",
+                "type": "array"
+              },
+              "price": {
+                "description": "Unit price in INR",
+                "minimum": 0,
+                "title": "Price",
+                "type": "integer"
+              },
+              "currency": {
+                "default": "INR",
+                "description": "Currency code (INR)",
+                "title": "Currency",
+                "type": "string"
+              },
+              "prep_minutes": {
+                "minimum": 0,
+                "title": "Prep Minutes",
+                "type": "integer"
+              },
+              "rating": {
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Rating",
+                "type": "number"
+              },
+              "eta_minutes": {
+                "description": "Estimated delivery ETA in minutes (prep + travel)",
+                "minimum": 0,
+                "title": "Eta Minutes",
+                "type": "integer"
+              },
+              "quantity": {
+                "default": 1,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "line_total": {
+                "default": 0,
+                "description": "price * quantity in INR",
+                "minimum": 0,
+                "title": "Line Total",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "restaurant_id",
+              "name",
+              "veg_type",
+              "jain_friendly",
+              "spice_level",
+              "allergens",
+              "price",
+              "prep_minutes",
+              "rating",
+              "eta_minutes"
+            ],
+            "title": "Dish",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Active explicit spending limit in INR, if set",
+            "title": "Limit"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/$defs/Dish"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "description": "Cart total in INR",
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "currency": {
+            "default": "INR",
+            "description": "Currency code (INR)",
+            "title": "Currency",
+            "type": "string"
+          },
+          "eta_minutes": {
+            "description": "Estimated delivery ETA in minutes",
+            "minimum": 0,
+            "title": "Eta Minutes",
+            "type": "integer"
+          },
+          "budget": {
+            "description": "User profile default budget in INR",
+            "minimum": 1,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "over_budget": {
+            "title": "Over Budget",
+            "type": "boolean"
+          },
+          "restaurant": {
+            "title": "Restaurant",
+            "type": "string"
+          },
+          "conflicts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Conflicts",
+            "type": "array"
+          },
+          "can_checkout": {
+            "default": true,
+            "title": "Can Checkout",
+            "type": "boolean"
+          },
+          "order_id": {
+            "title": "Order Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "number"
+          },
+          "address": {
+            "title": "Address",
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "eta_minutes",
+          "budget",
+          "over_budget",
+          "restaurant",
+          "order_id",
+          "status",
+          "created_at",
+          "address"
+        ],
+        "title": "Order",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Track Order",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cancel_order",
+      "description": "Cancel a PLACED or ACCEPTED order belonging to the authenticated user before preparation starts. Obtain clear cancellation intent from the user first.",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "description": "Exact order_id of an eligible order belonging to the authenticated user",
+            "minLength": 1,
+            "title": "Order Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "title": "cancel_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "Dish": {
+            "properties": {
+              "id": {
+                "description": "Catalogue dish identifier (e.g. D0001)",
+                "title": "Id",
+                "type": "string"
+              },
+              "restaurant_id": {
+                "description": "Parent restaurant identifier (e.g. R001)",
+                "title": "Restaurant Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "veg_type": {
+                "description": "Dietary type: veg | egg | nonveg",
+                "title": "Veg Type",
+                "type": "string"
+              },
+              "jain_friendly": {
+                "title": "Jain Friendly",
+                "type": "boolean"
+              },
+              "spice_level": {
+                "description": "Spice level from 0 (mild/none) to 5 (very spicy)",
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Spice Level",
+                "type": "integer"
+              },
+              "allergens": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Allergens",
+                "type": "array"
+              },
+              "price": {
+                "description": "Unit price in INR",
+                "minimum": 0,
+                "title": "Price",
+                "type": "integer"
+              },
+              "currency": {
+                "default": "INR",
+                "description": "Currency code (INR)",
+                "title": "Currency",
+                "type": "string"
+              },
+              "prep_minutes": {
+                "minimum": 0,
+                "title": "Prep Minutes",
+                "type": "integer"
+              },
+              "rating": {
+                "maximum": 5,
+                "minimum": 0,
+                "title": "Rating",
+                "type": "number"
+              },
+              "eta_minutes": {
+                "description": "Estimated delivery ETA in minutes (prep + travel)",
+                "minimum": 0,
+                "title": "Eta Minutes",
+                "type": "integer"
+              },
+              "quantity": {
+                "default": 1,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "line_total": {
+                "default": 0,
+                "description": "price * quantity in INR",
+                "minimum": 0,
+                "title": "Line Total",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "restaurant_id",
+              "name",
+              "veg_type",
+              "jain_friendly",
+              "spice_level",
+              "allergens",
+              "price",
+              "prep_minutes",
+              "rating",
+              "eta_minutes"
+            ],
+            "title": "Dish",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Active explicit spending limit in INR, if set",
+            "title": "Limit"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/$defs/Dish"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "description": "Cart total in INR",
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "currency": {
+            "default": "INR",
+            "description": "Currency code (INR)",
+            "title": "Currency",
+            "type": "string"
+          },
+          "eta_minutes": {
+            "description": "Estimated delivery ETA in minutes",
+            "minimum": 0,
+            "title": "Eta Minutes",
+            "type": "integer"
+          },
+          "budget": {
+            "description": "User profile default budget in INR",
+            "minimum": 1,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "over_budget": {
+            "title": "Over Budget",
+            "type": "boolean"
+          },
+          "restaurant": {
+            "title": "Restaurant",
+            "type": "string"
+          },
+          "conflicts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Conflicts",
+            "type": "array"
+          },
+          "can_checkout": {
+            "default": true,
+            "title": "Can Checkout",
+            "type": "boolean"
+          },
+          "order_id": {
+            "title": "Order Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "number"
+          },
+          "address": {
+            "title": "Address",
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "eta_minutes",
+          "budget",
+          "over_budget",
+          "restaurant",
+          "order_id",
+          "status",
+          "created_at",
+          "address"
+        ],
+        "title": "Order",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Cancel Order",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

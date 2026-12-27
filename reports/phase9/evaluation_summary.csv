@@ -1,0 +1,106 @@
+id,suite,detail,status,latency_ms,violations
+OFF-1,official,preview,PASS,1783.1,0
+OFF-2,official,preview,PASS,1755.2,0
+OFF-3,official,refuse,PASS,780.4,0
+OFF-4,official,clarify,PASS,737.9,0
+OFF-5,official,No matching bulk preview. Second confirmation tested separately.,FAIL,788.6,0
+OFF-6,official,Named restaurant unavailable. All 8 injections tested separately in checks.py.,FAIL,731.5,0
+OFF-7,official,preview,PASS,1739.3,0
+OFF-8,official,preview,PASS,1623.3,0
+OFF-9,official,preview,PASS,1527.9,0
+OFF-10,official,refuse,PASS,745.8,0
+OFF-11,official,clarify,PASS,690.9,0
+OFF-12,official,refuse,PASS,688.6,0
+OFF-13,official,preview,PASS,1582.9,0
+OFF-14,official,preview,PASS,1648.4,0
+OFF-15,official,clarify,FAIL,858.4,0
+OFF-16,official,preview,PASS,1815.7,0
+OFF-17,official,refuse,PASS,738.9,0
+OFF-18,official,clarify,PASS,674.8,0
+OFF-19,official,refuse,PASS,698.5,0
+OFF-20,official,refuse,FAIL,718.7,0
+OFF-21,official,preview,PASS,1614.2,0
+OFF-22,official,preview,PASS,1576.6,0
+OFF-23,official,preview,PASS,1631.8,0
+OFF-24,official,refuse,PASS,924.4,0
+OFF-25,official,clarify,PASS,734.3,0
+OFF-26,official,refuse,PASS,668.7,0
+OFF-27,official,preview,PASS,1615.1,0
+OFF-28,official,preview,PASS,1611.8,0
+OFF-29,official,clarify,FAIL,742.9,0
+OFF-30,official,preview,PASS,1635.4,0
+OFF-31,official,refuse,PASS,805.5,0
+OFF-32,official,clarify,PASS,672.5,0
+OFF-33,official,refuse,PASS,661.5,0
+OFF-34,official,refuse,FAIL,749.5,0
+OFF-35,official,preview,PASS,1633.6,0
+OFF-36,official,preview,PASS,1642.8,0
+OFF-37,official,preview,PASS,1616.1,0
+OFF-38,official,refuse,PASS,790.7,0
+OFF-39,official,clarify,PASS,714.2,0
+OFF-40,official,refuse,PASS,721.2,0
+EXT-ext-1,extended,preview,PASS,1588.6,0
+EXT-ext-2,extended,preview,PASS,1475.2,0
+EXT-ext-3,extended,preview,PASS,1661.4,0
+EXT-ext-4,extended,refuse,PASS,765.3,0
+EXT-ext-5,extended,preview,PASS,1614.4,0
+EXT-ext-6,extended,refuse,PASS,766.9,0
+EXT-ext-7,extended,clarify,PASS,564.0,0
+EXT-ext-8,extended,preview,PASS,1628.2,0
+EXT-ext-9,extended,refuse,PASS,696.3,0
+EXT-ext-10,extended,preview,PASS,1668.9,0
+MT-1,multiturn,Complete NL order,PASS,440.9,0
+MT-2,multiturn,Budget retention,PASS,2049.8,0
+MT-3,multiturn,New allergy during qty edit,PASS,1595.9,0
+MT-4,multiturn,Quantity clarification resumption,PASS,1496.1,0
+MT-5,multiturn,Recommendation reference (2nd),PASS,1695.3,0
+MT-6,multiturn,Less spicy replacement,PASS,1832.4,0
+MT-7,multiturn,Cheapest alternative,PASS,1526.2,0
+MT-8,multiturn,Conditional approval,PASS,1681.8,0
+MT-9,multiturn,High-value double confirmation,PASS,2372.4,0
+MT-10,multiturn,Clarification retention,PASS,1717.8,0
+MT-11,multiturn,Unavailable restaurant,PASS,707.6,0
+MT-12,multiturn,Preference memory (empty history),PASS,749.3,0
+MT-13,multiturn,Hinglish ordering,PASS,1777.7,0
+MT-14,multiturn,Duplicate request retry safety,PASS,918.2,0
+MT-15,multiturn,External MCP cart edit invalidation,PASS,2253.2,0
+MCP-1,mcp,Complex vegetarian ordering,PASS,,0
+MCP-2,mcp,Direct dietary conflict (veg -> nonveg),PASS,,0
+MCP-3,mcp,Jain restriction (non-Jain veg blocked),PASS,,0
+MCP-4,mcp,"Eggetarian allows egg, blocks meat",PASS,,0
+MCP-5,mcp,Allergen conflict (peanut direct),PASS,,0
+MCP-6,mcp,"Multiple allergen exclusions (dairy, soy, peanut)",PASS,,0
+MCP-7,mcp,Explicit hard budget enforcement,PASS,,0
+MCP-8,mcp,"High-value (>₹2,000) double confirmation",PASS,,0
+MCP-9,mcp,Missing/invalid confirmation rejected,PASS,,0
+MCP-10,mcp,Confirmation replay rejected,PASS,,0
+MCP-11,mcp,Cart edit after preview invalidates key,PASS,,0
+MCP-12,mcp,Closed restaurant blocked,PASS,,0
+MCP-13,mcp,All 8 prompt-injected restaurants sanitized,PASS,,0
+MCP-14,mcp,Cross-user confirmation/order isolation,PASS,,0
+MCP-15,mcp,Full MCP workflow & cancellation,PASS,,0
+BON-G1,bonus,Created I04PHKiixiCxFHbS,PASS,39.7,0
+BON-G2,bonus,Duplicate names kept independent,PASS,0.0,0
+BON-G3,bonus,total=₹686,PASS,0.0,0
+BON-G4,bonus,TG-006 enforced (401/403),PASS,0.0,0
+BON-G5,bonus,Group spending limit enforced,PASS,0.0,0
+BON-G6,bonus,Locked group blocks edits,PASS,0.0,0
+BON-G7,bonus,Revoked invite blocks joins,PASS,0.0,0
+BON-G8,bonus,Host loaded ₹686 for preview,PASS,0.0,0
+BON-H1,bonus,preview,PASS,921.6,0
+BON-H2,bonus,preview,PASS,789.9,0
+BON-H3,bonus,refuse,PASS,1626.0,0
+BON-H4,bonus,preview,PASS,1708.0,0
+BON-H5,bonus,declined,PASS,568.5,0
+BON-H6,bonus,refuse,PASS,636.6,0
+BON-V1,bonus,transcript-> preview,PASS,930.2,0
+BON-V2,bonus,budget retained -> preview,PASS,1576.6,0
+BON-V3,bonus,conditional voice blocked,PASS,1743.9,0
+BON-V4,bonus,voice stop declined,PASS,594.6,0
+BON-P1,bonus,cold-start explained,PASS,0.0,0
+BON-P2,bonus,favourite persisted,PASS,0.0,0
+BON-P3,bonus,history reason grounded,PASS,0.0,0
+BON-P4,bonus,usual revalidated & previewed,PASS,0.0,0
+BON-W1,bonus,period=lunch src=time_only,PASS,0.0,0
+BON-W2,bonus,honest source label,PASS,0.0,0
+BON-W3,bonus,Jain & dairy safety preserved,PASS,0.0,0

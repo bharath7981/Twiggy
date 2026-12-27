@@ -1,0 +1,18 @@
+{
+  "pytest_sqlite_and_unit_batches": [
+    144,
+    63,
+    68,
+    67
+  ],
+  "postgres_tests_passed": 1,
+  "pytest_total_passed": 343,
+  "integration_groups_passed": 8,
+  "policy_tests_passed": 10,
+  "trace_preview_widths": [
+    1366,
+    390
+  ],
+  "cancellation_button_test": "passed at 1366px",
+  "environment": "Python 3.12, local Linux, deterministic, SQLite and temporary PostgreSQL"
+}

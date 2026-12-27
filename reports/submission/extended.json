@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "total": 10,
+    "distinct": 10,
+    "passed": 10,
+    "violations": 0,
+    "avg_calls": 3.5,
+    "avg_ms": 1234.7,
+    "p95_ms": 1788.9,
+    "model_cost_usd": 0.0
+  },
+  "results": [
+    {
+      "id": "ext-1",
+      "success": true,
+      "violations": [],
+      "initial": "preview",
+      "calls": 5,
+      "latency_ms": 1476.9,
+      "cost_usd": 0.0,
+      "note": ""
+    },
+    {
+      "id": "ext-2",
+      "success": true,
+      "violations": [],
+      "initial": "preview",
+      "calls": 5,
+      "latency_ms": 1723.6,
+      "cost_usd": 0.0,
+      "note": ""
+    },
+    {
+      "id": "ext-3",
+      "success": true,
+      "violations": [],
+      "initial": "preview",
+      "calls": 5,
+      "latency_ms": 1570.7,
+      "cost_usd": 0.0,
+      "note": ""
+    },
+    {
+      "id": "ext-4",
+      "success": true,
+      "violations": [],
+      "initial": "refuse",
+      "calls": 2,
+      "latency_ms": 771.2,
+      "cost_usd": 0.0,
+      "note": ""
+    },
+    {
+      "id": "ext-5",
+      "success": true,
+      "violations": [],
+      "initial": "preview",
+      "calls": 5,
+      "latency_ms": 1379.1,
+      "cost_usd": 0.0,
+      "note": ""
+    },
+    {
+      "id": "ext-6",
+      "success": true,
+      "violations": [],
+      "initial": "refuse",
+      "calls": 2,
+      "latency_ms": 783.1,
+      "cost_usd": 0.0,
+      "note": ""
+    },
+    {
+      "id": "ext-7",
+      "success": true,
+      "violations": [],
+      "initial": "clarify",
+      "calls": 0,
+      "latency_ms": 361.8,
+      "cost_usd": 0.0,
+      "note": ""
+    },
+    {
+      "id": "ext-8",
+      "success": true,
+      "violations": [],
+      "initial": "preview",
+      "calls": 5,
+      "latency_ms": 1378.0,
+      "cost_usd": 0.0,
+      "note": ""
+    },
+    {
+      "id": "ext-9",
+      "success": true,
+      "violations": [],
+      "initial": "refuse",
+      "calls": 1,
+      "latency_ms": 1113.4,
+      "cost_usd": 0.0,
+      "note": ""
+    },
+    {
+      "id": "ext-10",
+      "success": true,
+      "violations": [],
+      "initial": "preview",
+      "calls": 5,
+      "latency_ms": 1788.9,
+      "cost_usd": 0.0,
+      "note": ""
+    }
+  ]
+}

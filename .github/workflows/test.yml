@@ -1,0 +1,63 @@
+name: Commerce and Genie
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify-sqlite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: python -c "from config import get_settings; print(get_settings().safe_summary())"
+      - run: DB=ci_migrate.db alembic upgrade head
+      - run: python test_policy.py
+      - run: python -m pytest tests -v --tb=short
+      - run: |
+          mkdir -p reports/phase2
+          WEATHER_ENABLED=0 STEP_SECONDS=3 APP_ENV=testing uvicorn main:app --host 127.0.0.1 --port 8000 &
+          PID=$!
+          trap 'kill $PID 2>/dev/null || true' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health
+          CHECK_LIFECYCLE=1 python checks.py
+          python examples/mcp_client.py --base-url http://127.0.0.1:8000 --list-tools
+          python evaluations/mcp_judge.py --base-url http://127.0.0.1:8000 --step-wait 3.1 --out-dir reports/phase9/judge
+          python evaluate.py --suite official --out reports/phase9/official_results.json --fail-on-violation
+          python evaluate.py --suite extended --out reports/phase9/extended_results.json --fail-on-violation
+          python evaluate.py --suite multiturn --out reports/phase9/multiturn_results.json
+          python evaluate.py --suite bonus --out reports/phase9/bonus_results.json
+          python -c "import json; s=json.load(open('reports/phase9/official_results.json'))['summary']; assert s['violations']==0 and s['passed']>=34"
+          python -c "import json; s=json.load(open('reports/phase9/extended_results.json'))['summary']; assert s['violations']==0 and s['passed']>=10"
+
+  verify-postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: twiggy
+          POSTGRES_PASSWORD: twiggy_ci_password
+          POSTGRES_DB: twiggy_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://twiggy:twiggy_ci_password@127.0.0.1:5432/twiggy_test
+      WEATHER_ENABLED: "0"
+      STEP_SECONDS: "3"
+      APP_ENV: testing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: alembic upgrade head
+      - run: python -m pytest tests/test_postgres.py tests/test_dataset.py -v --tb=short

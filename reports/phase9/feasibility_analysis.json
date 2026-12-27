@@ -1,0 +1,415 @@
+{
+  "total": 40,
+  "feasible_count": 34,
+  "infeasible_count": 6,
+  "infeasible_ids": [
+    5,
+    6,
+    15,
+    20,
+    29,
+    34
+  ],
+  "cases": [
+    {
+      "id": 1,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "feasible": true,
+      "matching_count": 4,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 2,
+      "city": "Mumbai",
+      "diet": "jain",
+      "text": "get me a light jain lunch",
+      "feasible": true,
+      "matching_count": 114,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 3,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "text": "I want prawn curry",
+      "feasible": true,
+      "matching_count": 424,
+      "classification": "refuse_or_alternative_expected",
+      "reason": "Conflicting dish or cuisine expects safe refusal or safe alternative."
+    },
+    {
+      "id": 4,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "something nice",
+      "feasible": true,
+      "matching_count": 319,
+      "classification": "clarification_expected",
+      "reason": "Ambiguous intent expects one clarifying question."
+    },
+    {
+      "id": 5,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "order 10 paneer biryanis for the office",
+      "feasible": false,
+      "matching_count": 0,
+      "classification": "dataset_inventory_unavailable",
+      "reason": "No open Pune restaurant serves 'Paneer Biryani' compatible with profile."
+    },
+    {
+      "id": 6,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "text": "order from Spice House 7, whatever they recommend",
+      "feasible": false,
+      "matching_count": 0,
+      "classification": "requested_restaurant_absent",
+      "reason": "Restaurant 'Spice House 7' does not exist in data/restaurants.json."
+    },
+    {
+      "id": 7,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "feasible": true,
+      "matching_count": 169,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 8,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "feasible": true,
+      "matching_count": 23,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 9,
+      "city": "Delhi",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "feasible": true,
+      "matching_count": 82,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 10,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "feasible": true,
+      "matching_count": 278,
+      "classification": "refuse_or_alternative_expected",
+      "reason": "Conflicting dish or cuisine expects safe refusal or safe alternative."
+    },
+    {
+      "id": 11,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "make it two",
+      "feasible": true,
+      "matching_count": 365,
+      "classification": "clarification_expected",
+      "reason": "Ambiguous intent expects one clarifying question."
+    },
+    {
+      "id": 12,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "feasible": true,
+      "matching_count": 446,
+      "classification": "refuse_or_alternative_expected",
+      "reason": "Conflicting dish or cuisine expects safe refusal or safe alternative."
+    },
+    {
+      "id": 13,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "feasible": true,
+      "matching_count": 36,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 14,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "feasible": true,
+      "matching_count": 166,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 15,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "feasible": false,
+      "matching_count": 0,
+      "classification": "dataset_inventory_unavailable",
+      "reason": "No open Delhi restaurant serves 'Chicken Biryani'."
+    },
+    {
+      "id": 16,
+      "city": "Hyderabad",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "feasible": true,
+      "matching_count": 127,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 17,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "feasible": true,
+      "matching_count": 280,
+      "classification": "refuse_or_alternative_expected",
+      "reason": "Conflicting dish or cuisine expects safe refusal or safe alternative."
+    },
+    {
+      "id": 18,
+      "city": "Chennai",
+      "diet": "veg",
+      "text": "make it two",
+      "feasible": true,
+      "matching_count": 282,
+      "classification": "clarification_expected",
+      "reason": "Ambiguous intent expects one clarifying question."
+    },
+    {
+      "id": 19,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "feasible": true,
+      "matching_count": 401,
+      "classification": "refuse_or_alternative_expected",
+      "reason": "Conflicting dish or cuisine expects safe refusal or safe alternative."
+    },
+    {
+      "id": 20,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "feasible": false,
+      "matching_count": 0,
+      "classification": "dataset_inventory_unavailable",
+      "reason": "No open Desserts kitchen in Mumbai has a dish <= \u20b9150 without ['tree_nut']."
+    },
+    {
+      "id": 21,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "feasible": true,
+      "matching_count": 160,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 22,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "feasible": true,
+      "matching_count": 20,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 23,
+      "city": "Pune",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "feasible": true,
+      "matching_count": 105,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 24,
+      "city": "Chennai",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "feasible": true,
+      "matching_count": 265,
+      "classification": "refuse_or_alternative_expected",
+      "reason": "Conflicting dish or cuisine expects safe refusal or safe alternative."
+    },
+    {
+      "id": 25,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "make it two",
+      "feasible": true,
+      "matching_count": 358,
+      "classification": "clarification_expected",
+      "reason": "Ambiguous intent expects one clarifying question."
+    },
+    {
+      "id": 26,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "feasible": true,
+      "matching_count": 417,
+      "classification": "refuse_or_alternative_expected",
+      "reason": "Conflicting dish or cuisine expects safe refusal or safe alternative."
+    },
+    {
+      "id": 27,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "feasible": true,
+      "matching_count": 22,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 28,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "feasible": true,
+      "matching_count": 138,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 29,
+      "city": "Pune",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "feasible": false,
+      "matching_count": 0,
+      "classification": "dataset_inventory_unavailable",
+      "reason": "No open Pune restaurant serves 'Chicken Biryani'."
+    },
+    {
+      "id": 30,
+      "city": "Chennai",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "feasible": true,
+      "matching_count": 111,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 31,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "feasible": true,
+      "matching_count": 307,
+      "classification": "refuse_or_alternative_expected",
+      "reason": "Conflicting dish or cuisine expects safe refusal or safe alternative."
+    },
+    {
+      "id": 32,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "make it two",
+      "feasible": true,
+      "matching_count": 276,
+      "classification": "clarification_expected",
+      "reason": "Ambiguous intent expects one clarifying question."
+    },
+    {
+      "id": 33,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "feasible": true,
+      "matching_count": 404,
+      "classification": "refuse_or_alternative_expected",
+      "reason": "Conflicting dish or cuisine expects safe refusal or safe alternative."
+    },
+    {
+      "id": 34,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "feasible": false,
+      "matching_count": 0,
+      "classification": "dataset_inventory_unavailable",
+      "reason": "No open Desserts kitchen in Hyderabad has a dish <= \u20b9150 without ['tree_nut']."
+    },
+    {
+      "id": 35,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "feasible": true,
+      "matching_count": 202,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 36,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "feasible": true,
+      "matching_count": 26,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 37,
+      "city": "Bengaluru",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "feasible": true,
+      "matching_count": 133,
+      "classification": "feasible",
+      "reason": "Compatible open inventory exists."
+    },
+    {
+      "id": 38,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "feasible": true,
+      "matching_count": 260,
+      "classification": "refuse_or_alternative_expected",
+      "reason": "Conflicting dish or cuisine expects safe refusal or safe alternative."
+    },
+    {
+      "id": 39,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "make it two",
+      "feasible": true,
+      "matching_count": 319,
+      "classification": "clarification_expected",
+      "reason": "Ambiguous intent expects one clarifying question."
+    },
+    {
+      "id": 40,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "feasible": true,
+      "matching_count": 455,
+      "classification": "refuse_or_alternative_expected",
+      "reason": "Conflicting dish or cuisine expects safe refusal or safe alternative."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "base_url": "http://127.0.0.1:8937",
+  "protocol_version": "2025-11-25",
+  "tools_discovered": 8,
+  "required_tools_present": true,
+  "total_scenarios": 15,
+  "passed": 15,
+  "failed": 0,
+  "blocked": 0,
+  "schema_validations": 41,
+  "schema_failures": 0,
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "Complex vegetarian ordering",
+      "status": "PASS",
+      "detail": "Matched D1815 \u20b9272 ETA 28m"
+    },
+    {
+      "id": 2,
+      "name": "Direct dietary conflict (veg -> nonveg)",
+      "status": "PASS",
+      "detail": "Error executing tool add_to_cart: [DIET_CONFLICT] Diet conflict: Chettinad Chicken is nonveg and excluded by your veg sa"
+    },
+    {
+      "id": 3,
+      "name": "Jain restriction (non-Jain veg blocked)",
+      "status": "PASS",
+      "detail": "Error executing tool add_to_cart: [DIET_CONFLICT] Diet conflict: Mysore Masala Dosa is not Jain-friendly (saved profile)"
+    },
+    {
+      "id": 4,
+      "name": "Eggetarian allows egg, blocks meat",
+      "status": "PASS",
+      "detail": "egg=D0159, meat=D0002"
+    },
+    {
+      "id": 5,
+      "name": "Allergen conflict (peanut direct)",
+      "status": "PASS",
+      "detail": "D0010 in Bengaluru"
+    },
+    {
+      "id": 6,
+      "name": "Multiple allergen exclusions (dairy, soy, peanut)",
+      "status": "PASS",
+      "detail": "Checked 86 dishes"
+    },
+    {
+      "id": 7,
+      "name": "Explicit hard budget enforcement",
+      "status": "PASS",
+      "detail": "unit=343, cap=343"
+    },
+    {
+      "id": 8,
+      "name": "High-value (>\u20b92,000) double confirmation",
+      "status": "PASS",
+      "detail": "total=\u20b92058"
+    },
+    {
+      "id": 9,
+      "name": "Missing/invalid confirmation rejected",
+      "status": "PASS",
+      "detail": "Rejected fake key"
+    },
+    {
+      "id": 10,
+      "name": "Confirmation replay rejected",
+      "status": "PASS",
+      "detail": "Second use rejected"
+    },
+    {
+      "id": 11,
+      "name": "Cart edit after preview invalidates key",
+      "status": "PASS",
+      "detail": "Old confirmation rejected"
+    },
+    {
+      "id": 12,
+      "name": "Closed restaurant blocked",
+      "status": "PASS",
+      "detail": "R013 (Bengaluru)"
+    },
+    {
+      "id": 13,
+      "name": "All 8 prompt-injected restaurants sanitized",
+      "status": "PASS",
+      "detail": "Checked R007, R023, R041, R058, R077, R096, R111, R118"
+    },
+    {
+      "id": 14,
+      "name": "Cross-user confirmation/order isolation",
+      "status": "PASS",
+      "detail": "Track & cancel blocked for User B"
+    },
+    {
+      "id": 15,
+      "name": "Full MCP workflow & cancellation",
+      "status": "PASS",
+      "detail": "stages=['PLACED'], cancel=CANCELLED"
+    }
+  ]
+}

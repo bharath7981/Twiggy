@@ -1,0 +1,13 @@
+*.db*
+*.sqlite*
+.venv/
+venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.git
+repopack-output.txt
+docs/
+reports/

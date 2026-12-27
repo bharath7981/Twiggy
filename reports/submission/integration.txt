@@ -1,0 +1,8 @@
+PASS remote MCP SDK, schemas, filters, dietary blocks, closed kitchen, isolation, replay, consent, cancel
+PASS all 8 prompt-injected restaurant descriptions stripped across cities
+PASS chat edit, swap, rejection and harmless 'no problem' handling
+PASS high-value chat and repeat order
+PASS substitute consent before preview and two fresh approvals
+PASS suggestions API and shared-link group order flow
+PASS auth, logout and SSE auth rejection
+PASS lifecycle ['PLACED', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED']

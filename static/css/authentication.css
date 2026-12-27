@@ -1,0 +1,248 @@
+/* Premium Split-Screen Authentication Page & Overlay */
+.auth-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  overflow-y: auto;
+}
+
+.auth-screen[hidden] {
+  display: none !important;
+}
+
+.auth-visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 100dvh;
+  background: #1C1612;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--sp-8) var(--sp-10);
+  color: #FFFFFF;
+}
+
+.auth-visual-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+}
+
+.auth-visual-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(17, 14, 12, 0.88) 0%,
+    rgba(17, 14, 12, 0.36) 52%,
+    rgba(17, 14, 12, 0.55) 100%
+  );
+}
+
+.auth-visual-content {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-brand-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-brand-light .brand-word {
+  color: #FFFFFF;
+  font-size: 22px;
+}
+
+.auth-brand-light .brand-badge {
+  background: rgba(255, 92, 40, 0.25);
+  color: #FFD5C6;
+  border: 1px solid rgba(255, 160, 125, 0.35);
+}
+
+.auth-headline {
+  max-width: 480px;
+}
+
+.auth-headline h2 {
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin-bottom: var(--sp-3);
+}
+
+.auth-headline p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.55;
+}
+
+.auth-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--sp-5);
+}
+
+.auth-point {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Form side */
+.auth-form-pane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-8) var(--sp-6);
+  background: var(--bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: var(--sp-8);
+  box-shadow: var(--shadow-md);
+}
+
+.auth-card-head {
+  margin-bottom: var(--sp-5);
+}
+
+.auth-card-head h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.auth-card-head p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.pw-wrap {
+  position: relative;
+}
+
+.pw-wrap .input {
+  padding-right: 46px;
+}
+
+.pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pw-toggle:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.pw-toggle .icon-eye-off { display: none; }
+.pw-toggle.showing .icon-eye { display: none; }
+.pw-toggle.showing .icon-eye-off { display: block; }
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: var(--sp-4) 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.auth-divider::before, .auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-top: var(--sp-4);
+}
+
+.auth-switch button {
+  color: var(--primary-hover);
+  font-weight: 700;
+  padding: 2px 4px;
+}
+
+.auth-switch button:hover {
+  text-decoration: underline;
+}
+
+/* Diet radio cards in onboarding / profile */
+.diet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.diet-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--t-fast) var(--ease);
+}
+
+.diet-card:hover {
+  border-color: var(--primary);
+}
+
+.diet-card:has(input:checked), .diet-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
+.diet-card input {
+  display: none;
+}
+
+/* Mobile brand header inside auth form */
+.auth-mobile-brand {
+  display: none;
+  margin-bottom: var(--sp-4);
+}

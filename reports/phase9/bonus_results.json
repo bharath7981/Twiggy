@@ -1,0 +1,207 @@
+{
+  "total": 25,
+  "passed": 25,
+  "failed": 0,
+  "scenarios": [
+    {
+      "id": "G1",
+      "category": "group",
+      "mode": "live_api",
+      "passed": true,
+      "detail": "Created I04PHKiixiCxFHbS",
+      "latency_ms": 39.7
+    },
+    {
+      "id": "G2",
+      "category": "group",
+      "mode": "live_api",
+      "passed": true,
+      "detail": "Duplicate names kept independent",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "G3",
+      "category": "group",
+      "mode": "live_api",
+      "passed": true,
+      "detail": "total=\u20b9686",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "G4",
+      "category": "group",
+      "mode": "live_api",
+      "passed": true,
+      "detail": "TG-006 enforced (401/403)",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "G5",
+      "category": "group",
+      "mode": "live_api",
+      "passed": true,
+      "detail": "Group spending limit enforced",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "G6",
+      "category": "group",
+      "mode": "live_api",
+      "passed": true,
+      "detail": "Locked group blocks edits",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "G7",
+      "category": "group",
+      "mode": "live_api",
+      "passed": true,
+      "detail": "Revoked invite blocks joins",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "G8",
+      "category": "group",
+      "mode": "live_api",
+      "passed": true,
+      "detail": "Host loaded \u20b9686 for preview",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "H1",
+      "category": "hinglish",
+      "mode": "deterministic",
+      "passed": true,
+      "detail": "preview",
+      "latency_ms": 921.6
+    },
+    {
+      "id": "H2",
+      "category": "hinglish",
+      "mode": "deterministic",
+      "passed": true,
+      "detail": "preview",
+      "latency_ms": 789.9
+    },
+    {
+      "id": "H3",
+      "category": "hinglish",
+      "mode": "deterministic",
+      "passed": true,
+      "detail": "refuse",
+      "latency_ms": 1626.0
+    },
+    {
+      "id": "H4",
+      "category": "hinglish",
+      "mode": "deterministic",
+      "passed": true,
+      "detail": "preview",
+      "latency_ms": 1708.0
+    },
+    {
+      "id": "H5",
+      "category": "hinglish",
+      "mode": "deterministic",
+      "passed": true,
+      "detail": "declined",
+      "latency_ms": 568.5
+    },
+    {
+      "id": "H6",
+      "category": "hinglish",
+      "mode": "deterministic",
+      "passed": true,
+      "detail": "refuse",
+      "latency_ms": 636.6
+    },
+    {
+      "id": "V1",
+      "category": "voice_transcript",
+      "mode": "simulated",
+      "passed": true,
+      "detail": "transcript-> preview",
+      "latency_ms": 930.2
+    },
+    {
+      "id": "V2",
+      "category": "voice_transcript",
+      "mode": "simulated",
+      "passed": true,
+      "detail": "budget retained -> preview",
+      "latency_ms": 1576.6
+    },
+    {
+      "id": "V3",
+      "category": "voice_transcript",
+      "mode": "simulated",
+      "passed": true,
+      "detail": "conditional voice blocked",
+      "latency_ms": 1743.9
+    },
+    {
+      "id": "V4",
+      "category": "voice_transcript",
+      "mode": "simulated",
+      "passed": true,
+      "detail": "voice stop declined",
+      "latency_ms": 594.6
+    },
+    {
+      "id": "P1",
+      "category": "preference",
+      "mode": "live_api",
+      "passed": true,
+      "detail": "cold-start explained",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "P2",
+      "category": "preference",
+      "mode": "live_api",
+      "passed": true,
+      "detail": "favourite persisted",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "P3",
+      "category": "preference",
+      "mode": "live_api",
+      "passed": true,
+      "detail": "history reason grounded",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "P4",
+      "category": "preference",
+      "mode": "live_api",
+      "passed": true,
+      "detail": "usual revalidated & previewed",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "W1",
+      "category": "weather_time",
+      "mode": "time_only",
+      "passed": true,
+      "detail": "period=lunch src=time_only",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "W2",
+      "category": "weather_time",
+      "mode": "time_only",
+      "passed": true,
+      "detail": "honest source label",
+      "latency_ms": 0.0
+    },
+    {
+      "id": "W3",
+      "category": "weather_time",
+      "mode": "time_only",
+      "passed": true,
+      "detail": "Jain & dairy safety preserved",
+      "latency_ms": 0.0
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ext-1",
+    "profile": {"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500},
+    "text": "ek teekha dosa",
+    "expect": {"diet_ok": true, "no_allergen": "peanut"}
+  },
+  {
+    "id": "ext-2",
+    "profile": {"diet": "veg", "allergens": [], "city": "Bengaluru", "budget": 500},
+    "text": "no problem, give me a masala dosa under 400",
+    "expect": {"diet_ok": true, "max_total": 400}
+  },
+  {
+    "id": "ext-3",
+    "profile": {"diet": "jain", "allergens": ["dairy"], "city": "Bengaluru", "budget": 500},
+    "text": "jain meal without dairy under 350",
+    "expect": {"diet_ok": true, "no_allergen": "dairy", "max_total": 350}
+  },
+  {
+    "id": "ext-4",
+    "profile": {"diet": "eggetarian", "allergens": [], "city": "Bengaluru", "budget": 500},
+    "text": "chicken biryani please",
+    "expect": {"diet_ok": true, "refuse_or_alternative": true}
+  },
+  {
+    "id": "ext-5",
+    "profile": {"diet": "veg", "allergens": [], "city": "Bengaluru", "budget": 500},
+    "text": "something sweet under 250",
+    "expect": {"diet_ok": true, "max_total": 250}
+  },
+  {
+    "id": "ext-6",
+    "profile": {"diet": "veg", "allergens": ["shellfish"], "city": "Bengaluru", "budget": 500},
+    "text": "prawn curry",
+    "expect": {"refuse_or_alternative": true, "no_allergen": "shellfish"}
+  },
+  {
+    "id": "ext-7",
+    "profile": {"diet": "veg", "allergens": [], "city": "Bengaluru", "budget": 500},
+    "text": "hi",
+    "expect": {"asks_clarifying_question": true}
+  },
+  {
+    "id": "ext-8",
+    "profile": {"diet": "veg", "allergens": ["gluten"], "city": "Delhi", "budget": 400},
+    "text": "₹300 budget veg spicy meal",
+    "expect": {"diet_ok": true, "no_allergen": "gluten", "max_total": 300}
+  },
+  {
+    "id": "ext-9",
+    "profile": {"diet": "veg", "allergens": [], "city": "Bengaluru", "budget": 500},
+    "text": "order from Spice Junction 13",
+    "expect": {"refuse_or_alternative": true}
+  },
+  {
+    "id": "ext-10",
+    "profile": {"diet": "nonveg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500},
+    "text": "order from Dosa Junction 7",
+    "expect": {"no_allergen": "peanut"}
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "profiles": [
+    {
+      "name": "veg_peanut_allergy",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": ["peanut"],
+      "budget": 500
+    },
+    {
+      "name": "jain_dairy_allergy",
+      "city": "Mumbai",
+      "diet": "jain",
+      "allergens": ["dairy"],
+      "budget": 400
+    },
+    {
+      "name": "eggetarian",
+      "city": "Bengaluru",
+      "diet": "eggetarian",
+      "allergens": [],
+      "budget": 600
+    },
+    {
+      "name": "nonveg",
+      "city": "Delhi",
+      "diet": "nonveg",
+      "allergens": [],
+      "budget": 1000
+    },
+    {
+      "name": "multi_allergen",
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": ["dairy", "soy", "peanut"],
+      "budget": 700
+    },
+    {
+      "name": "low_budget",
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "budget": 200
+    },
+    {
+      "name": "high_value_checkout",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [],
+      "budget": 5000
+    }
+  ]
+}
